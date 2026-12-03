@@ -68,9 +68,10 @@
         <field name="model">account.analytic.line</field>
         <field name="inherit_id" ref="analytic.view_account_analytic_line_filter" />
         <field name="arch" type="xml">
+            <!-- not account_department_id here: this search view is the base of the timesheet report search
+                 (timesheets.analysis.report), which has no such field - updating hr_timesheet failed -->
             <field name="date" position="after">
                 <field name="department_id" />
-                <field name="account_department_id" />
             </field>
             <xpath expr="//filter[@name='group_date']" position="after">
                 <filter
@@ -82,11 +83,6 @@
                     name="department"
                     string="Department"
                     context="{'group_by':'department_id'}"
-                />
-                <filter
-                    name="account_department"
-                    string="Account Department"
-                    context="{'group_by':'account_department_id'}"
                 />
             </xpath>
         </field>
